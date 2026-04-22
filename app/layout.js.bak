@@ -1,0 +1,47 @@
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { Toaster } from 'react-hot-toast'
+import { SessionProvider } from 'next-auth/react'
+import { AuthProvider } from '@/components/providers/AuthProvider'
+
+const inter = Inter({ subsets: ['latin'] })
+
+export const metadata = {
+  title: 'KamilShop AI - Premium API Keys',
+  description: 'Generate your own AI API Key with premium features',
+  keywords: 'ai api, openai api, api key, kamilshop',
+  authors: [{ name: 'KamilShop' }],
+  creator: 'KamilShop',
+  themeColor: '#4F46E5',
+  applicationName: 'KamilShop AI',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body className={inter.className}>
+        <SessionProvider>
+          <AuthProvider>
+            {children}
+            <Toaster 
+              position="top-right"
+              toastOptions={{
+                duration: 4000,
+                style: {
+                  background: 'rgb(17 24 39)',
+                  color: '#fff',
+                },
+              }}
+            />
+          </AuthProvider>
+        </SessionProvider>
+      </body>
+    </html>
+  )
+}
